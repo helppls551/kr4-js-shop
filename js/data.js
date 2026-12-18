@@ -1,3 +1,4 @@
+// Первые шесть товаров из практического занятия №16.
 const products = [
   {
     id: 1,
@@ -6,7 +7,12 @@ const products = [
     price: 19990,
     discountPercent: 10,
     rating: 4.7,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/coffee-machine.png',
+    thumbnail: 'images/coffee-machine-480.png',
+    description: 'Капсульная кофемашина для эспрессо и лунго.',
+    details: 'Выберите объём порции и нажмите кнопку. Съёмный поддон удобно промыть после приготовления кофе.',
+    detailsUrl: 'product.html#product-1'
   },
   {
     id: 2,
@@ -15,7 +21,12 @@ const products = [
     price: 4990,
     discountPercent: 0,
     rating: 4.5,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/kettle.png',
+    thumbnail: null,
+    description: 'Чайник с широким горлышком и автоматическим отключением.',
+    details: 'Чайник поворачивается на подставке. После закипания нагрев отключается автоматически.',
+    detailsUrl: 'product.html#product-2'
   },
   {
     id: 3,
@@ -24,7 +35,12 @@ const products = [
     price: 24990,
     discountPercent: 15,
     rating: 4.8,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/robot-vacuum.png',
+    thumbnail: 'images/robot-vacuum-480.png',
+    description: 'Робот для уборки пола по расписанию.',
+    details: 'Задайте время уборки в приложении. После завершения маршрута робот возвращается на зарядную станцию.',
+    detailsUrl: 'product.html#product-3'
   },
   {
     id: 4,
@@ -33,7 +49,12 @@ const products = [
     price: 2990,
     discountPercent: 5,
     rating: 4.4,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/smart-bulb.png',
+    thumbnail: null,
+    description: 'Лампа с тёплым белым светом и регулировкой яркости.',
+    details: 'Установите лампу в светильник с цоколем E27. В приложении можно приглушить свет вечером или настроить включение по расписанию.',
+    detailsUrl: 'product.html#product-4'
   },
   {
     id: 5,
@@ -42,7 +63,12 @@ const products = [
     price: 7990,
     discountPercent: 10,
     rating: 4.6,
-    isAvailable: true
+    isAvailable: true,
+    image: 'images/earbuds.png',
+    thumbnail: 'images/earbuds-480.png',
+    description: 'Беспроводные наушники с зарядным футляром.',
+    details: 'Встроенные микрофоны позволяют отвечать на звонки. Для подзарядки достаточно убрать наушники в футляр.',
+    detailsUrl: 'product.html#product-5'
   },
   {
     id: 6,
@@ -51,24 +77,39 @@ const products = [
     price: 5990,
     discountPercent: 0,
     rating: 4.3,
-    isAvailable: false
+    isAvailable: false,
+    image: 'images/speaker.png',
+    thumbnail: 'images/speaker-480.png',
+    description: 'Компактная Bluetooth-колонка с петлёй для переноски.',
+    details: 'Подключите телефон по Bluetooth, чтобы слушать музыку дома или на прогулке. Громкость можно менять кнопками на корпусе.',
+    detailsUrl: 'product.html#product-6'
   },
   {
     id: 7,
-    title: 'Портативная колонка BassBox',
-    category: 'electronics',
-    price: 6990,
-    discountPercent: 0,
-    rating: 4.3,
-    isAvailable: false
+    title: 'Блендер FreshMix',
+    category: 'kitchen',
+    price: 6490,
+    discountPercent: 10,
+    rating: 4.6,
+    isAvailable: true,
+    image: 'images/blender.png',
+    thumbnail: null,
+    description: 'Стационарный блендер для смузи, соусов и супов-пюре.',
+    details: 'В чаше с крышкой удобно смешивать несколько порций. Поворотный регулятор позволяет подобрать скорость для разных ингредиентов.',
+    detailsUrl: 'product.html#product-7'
   },
   {
     id: 8,
-    title: 'Наушники SoundPro',
+    title: 'Смарт-часы PulseTime',
     category: 'electronics',
-    price: 3990,
-    discountPercent: 10,
-    rating: 4.6,
-    isAvailable: true
+    price: 12990,
+    discountPercent: 0,
+    rating: 4.7,
+    isAvailable: true,
+    image: 'images/watch.png',
+    thumbnail: 'images/watch-480.png',
+    description: 'Смарт-часы с круглым дисплеем и датчиком пульса.',
+    details: 'Часы считают шаги, отслеживают тренировки и показывают уведомления с подключённого смартфона.',
+    detailsUrl: 'product.html#product-8'
   }
 ];

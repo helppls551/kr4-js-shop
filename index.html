@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ShopProject — учебный магазин ноутбуков, наушников и компьютерных аксессуаров.">
+    <meta name="description" content="ShopProject — учебный магазин техники для кухни и дома, электроники и аксессуаров.">
     <title>Главная — ShopProject</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">
@@ -34,6 +37,9 @@
                         <a class="site-nav__link" href="product.html">Товары</a>
                     </li>
                     <li class="site-nav__item">
+                        <a class="site-nav__link cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                    </li>
+                    <li class="site-nav__item">
                         <a class="site-nav__link" href="order.html">Заявка</a>
                     </li>
                     <li class="site-nav__item">
@@ -52,33 +58,30 @@
             </nav>
         </div>
     </header>
+    <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
 
     <main id="main" tabindex="-1">
-        <section class="section js-check" aria-labelledby="js-check-title">
-            <h2 id="js-check-title">Проверка JavaScript</h2>
-            <p class="js-message">JavaScript пока не выполнился.</p>
-            <pre class="product-output"></pre>
-        </section>
         <section class="hero">
             <div class="hero__content">
-                <h1 class="hero__title">Учебный интернет-магазин</h1>
+                <h1 class="hero__title">Техника для кухни и дома</h1>
                 <p>
-                    Выберите ноутбук, наушники или компьютерную мышь.
-                    На сайте можно изучить характеристики и оставить учебную заявку.
+                    От кофемашины до смарт-часов. Сравните цены и характеристики восьми товаров и оставьте учебную заявку.
                 </p>
-                <a class="button button--primary" href="#popular">
-                    Перейти к товарам
+                <a class="button button--primary" href="catalog.html">
+                    Открыть каталог
                 </a>
             </div>
 
             <picture class="hero__media">
-                <source media="(min-width: 900px)"
-                        srcset="images/product-1-960.jpg">
-                <img class="hero__image"
-                     src="images/product-1-640.jpg"
-                     alt="Серебристый ноутбук"
-                     width="640" height="480">
+                <source media="(max-width: 480px)" srcset="images/coffee-machine-480.png">
+                <img class="hero__image" src="images/coffee-machine.png"
+                     alt="Кофемашина Barista Home" width="800" height="800">
             </picture>
+        </section>
+
+        <section class="section" id="popular">
+            <h2>Популярные товары</h2>
+            <div class="products-grid"></div>
         </section>
 
         <section class="section" id="advantages">
@@ -91,87 +94,11 @@
             </ul>
         </section>
 
-        <section class="section" id="popular">
-            <h2>Популярные товары</h2>
-
-            <div class="products-grid">
-                <article class="product-card product-card--featured">
-                    <img class="product-card__image"
-                         src="images/product-1-640.jpg"
-                         srcset="images/product-1-480.jpg 480w,
-                                 images/product-1-640.jpg 640w,
-                                 images/product-1-960.jpg 960w"
-                         sizes="(max-width: 639px) 100vw,
-                                (max-width: 1023px) 50vw, 33vw"
-                         alt="Серебристый ноутбук"
-                         width="640" height="480"
-                         loading="lazy">
-
-                    <h3 class="product-card__title">Ноутбук</h3>
-                    <p class="product-card__description">
-                        Компактный ноутбук для учёбы и работы.
-                    </p>
-                    <p class="product-card__price">Цена: 1000 руб.</p>
-
-                    <button class="button product-card__button"
-                            type="button" data-product="Товар 1">
-                        Заказать
-                    </button>
-                    <a href="product.html#product-1">Подробнее</a>
-                </article>
-
-                <article class="product-card product-card--featured">
-                    <img class="product-card__image"
-                         src="images/product-2-640.jpg"
-                         srcset="images/product-2-480.jpg 480w,
-                                 images/product-2-640.jpg 640w,
-                                 images/product-2-960.jpg 960w"
-                         sizes="(max-width: 639px) 100vw,
-                                (max-width: 1023px) 50vw, 33vw"
-                         alt="Чёрные полноразмерные наушники"
-                         width="640" height="480"
-                         loading="lazy">
-
-                    <h3 class="product-card__title">Наушники</h3>
-                    <p class="product-card__description">
-                        Полноразмерные наушники для музыки и общения.
-                    </p>
-                    <p class="product-card__price">Цена: 1500 руб.</p>
-
-                    <button class="button product-card__button"
-                            type="button" data-product="Товар 2">
-                        Заказать
-                    </button>
-                    <a href="product.html#product-2">Подробнее</a>
-                </article>
-
-                <article class="product-card product-card--featured">
-                    <img class="product-card__image"
-                         src="images/product-3-640.jpg"
-                         srcset="images/product-3-480.jpg 480w,
-                                 images/product-3-640.jpg 640w,
-                                 images/product-3-960.jpg 960w"
-                         sizes="(max-width: 639px) 100vw,
-                                (max-width: 1023px) 50vw, 33vw"
-                         alt="Две компьютерные мыши"
-                         width="640" height="480"
-                         loading="lazy">
-
-                    <h3 class="product-card__title">Компьютерная мышь</h3>
-                    <p class="product-card__description">
-                        Удобная мышь для повседневных задач.
-                    </p>
-                    <p class="product-card__price">Цена: 2000 руб.</p>
-
-                    <button class="button product-card__button"
-                            type="button" data-product="Товар 3">
-                        Заказать
-                    </button>
-                    <a href="product.html#product-3">Подробнее</a>
-                </article>
-            </div>
+        <section class="section js-check" aria-labelledby="js-check-title">
+            <h2 id="js-check-title">Статистика каталога</h2>
+            <p class="js-message">JavaScript пока не выполнился.</p>
+            <pre class="product-output"></pre>
         </section>
-
         <aside class="aside-info">
             <h2>Информация для студентов</h2>
             <p>
@@ -191,6 +118,7 @@
         <h2 class="order-dialog__title" id="order-dialog-title">
             Оформление заявки
         </h2>
+        <p id="modal-product-title"></p>
 
         <form class="order-form" id="order-form"
               action="#" method="post" novalidate>
@@ -236,11 +164,10 @@
                 </label>
                 <input class="order-form__input"
                        id="order-phone" name="phone" type="tel"
-                       inputmode="tel"
+                       inputmode="tel" aria-describedby="phone-hint"
                        placeholder="+7 (900) 000-00-00"
-                       pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
                        required>
-                <small>Формат: +7 (900) 000-00-00</small>
+                <small id="phone-hint">11 цифр, например +7 (900) 000-00-00 или 89000000000</small>
                 <p class="form-error" id="order-phone-error"
                    role="alert" hidden>
                     Проверьте правильность заполнения поля.
@@ -294,6 +221,8 @@
                     Проверьте правильность заполнения поля.
                 </p>
             </div>
+
+            <p class="form-message form-error" role="alert" hidden></p>
 
             <div class="order-form__actions">
                 <button class="button button--primary" type="submit">

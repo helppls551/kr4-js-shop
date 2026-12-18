@@ -3,7 +3,8 @@
 /* 1. Телефон: компактные отступы и одна колонка */
 .section { padding-block: clamp(16px, 3vw, 40px); }
 .site-header { position: static; }
-.site-nav__list { flex-direction: column; align-items: stretch; }
+.site-nav__list { flex-wrap: wrap; flex-direction: row; align-items: center; }
+.site-nav__link { padding-inline: 8px; }
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -56,4 +57,18 @@
     }
     .catalog-filters { position: sticky; top: 120px; }
     .product-detail { scroll-margin-top: 130px; }
+}
+
+/* КР №4. Действия корзины и итоговая сумма */
+@media (max-width: 639px) {
+    .cart-quantity { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+    .cart-price { grid-column: 1 / -1; grid-row: 2; justify-self: end; max-width: calc(100% - 118px); }
+}
+@media (min-width: 640px) {
+    .cart-line { grid-template-columns: 88px minmax(0, 1fr) auto minmax(130px, auto); }
+}
+@media (min-width: 1024px) {
+    .cart-layout { grid-template-columns: minmax(0, 1fr) 340px; }
+    .cart-summary { position: sticky; top: 150px; }
+    .cart-line, .order-form__field { scroll-margin-block-start: 155px; }
 }

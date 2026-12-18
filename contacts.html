@@ -9,7 +9,9 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">
@@ -32,6 +34,9 @@
                         <a class="site-nav__link" href="product.html">Товары</a>
                     </li>
                     <li class="site-nav__item">
+                        <a class="site-nav__link cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                    </li>
+                    <li class="site-nav__item">
                         <a class="site-nav__link" href="order.html">Заявка</a>
                     </li>
                     <li class="site-nav__item">
@@ -51,6 +56,7 @@
             </nav>
         </div>
     </header>
+    <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
 
     <main id="main" tabindex="-1">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">

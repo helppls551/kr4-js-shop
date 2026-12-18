@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина товаров со скидками и промокодом.">
+    <title>Корзина — ShopProject</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/cart-page.js" defer></script>
+
+</head>
+<body>
+    <a class="skip-link" href="#main">
+        Перейти к основному содержимому
+    </a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__logo" href="index.html">ShopProject</a>
+
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html">Главная</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="product.html">Товары</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link cart-link site-nav__link--active" aria-current="page" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="order.html">Заявка</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="contacts.html">Контакты</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
+
+    <main id="main" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a class="breadcrumbs__link" href="index.html">Главная</a>
+            <span class="breadcrumbs__current" aria-current="page">
+                Корзина
+            </span>
+        </nav>
+
+        <section class="section cart" aria-labelledby="cart-title">
+            <h1 id="cart-title">Корзина</h1>
+            <div class="cart-empty" hidden>
+                <h2>Корзина пока пуста</h2>
+                <p>Откройте каталог и добавьте товары, которые хотите заказать.</p>
+                <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+            </div>
+
+            <div class="cart-layout" hidden>
+                <div>
+                    <ul class="cart-list" aria-label="Товары в корзине"></ul>
+                    <div class="cart-links">
+                        <a href="catalog.html">Продолжить покупки</a>
+                        <button class="cart-remove" type="button" id="clear-cart">Очистить корзину</button>
+                    </div>
+                </div>
+
+                <section class="cart-summary" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Ваш заказ</h2>
+                    <dl class="cart-totals" aria-live="polite">
+                        <div><dt>Товары (<span id="item-count"></span>)</dt><dd id="base-price"></dd></div>
+                        <div><dt>Скидки на товары</dt><dd id="item-discount"></dd></div>
+                        <div id="promo-row" hidden><dt>Промокод</dt><dd id="promo-discount"></dd></div>
+                        <div class="cart-total"><dt>Итого</dt><dd id="cart-total"></dd></div>
+                    </dl>
+                    <form id="promo-form">
+                        <label for="promo-input">Промокод</label>
+                        <div class="promo-controls">
+                            <input id="promo-input" type="text" autocomplete="off" maxlength="24"
+                                   aria-describedby="promo-hint promo-result">
+                            <button class="button" type="submit">Применить</button>
+                        </div>
+                        <small id="promo-hint">Введите SHOP10 для скидки 10%.</small>
+                        <p id="promo-result" role="status"></p>
+                    </form>
+                    <a class="button button--primary" href="order.html?cart=1">Оформить заявку</a>
+                </section>
+            </div>
+        </section>
+
+        <template id="cart-line">
+            <li class="cart-line">
+                <img alt="" width="90" height="90">
+                <div class="cart-info">
+                    <a class="cart-title"></a>
+                    <span class="unit-price"></span>
+                </div>
+                <div class="cart-quantity">
+                    <button type="button" data-action="minus">−</button>
+                    <span class="quantity"></span>
+                    <button type="button" data-action="plus">+</button>
+                </div>
+                <div class="cart-price">
+                    <strong></strong>
+                    <button type="button" class="cart-remove" data-action="remove">Удалить</button>
+                </div>
+            </li>
+        </template>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Учебный проект. Все права защищены.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+</body>
+</html>

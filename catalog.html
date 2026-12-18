@@ -9,7 +9,11 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+
 </head>
 <body>
     <a class="skip-link" href="#main">
@@ -33,6 +37,9 @@
                         <a class="site-nav__link" href="product.html">Товары</a>
                     </li>
                     <li class="site-nav__item">
+                        <a class="site-nav__link cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                    </li>
+                    <li class="site-nav__item">
                         <a class="site-nav__link" href="order.html">Заявка</a>
                     </li>
                     <li class="site-nav__item">
@@ -51,6 +58,7 @@
             </nav>
         </div>
     </header>
+    <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
 
     <main id="main" tabindex="-1">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -62,121 +70,45 @@
 
         <section class="section">
             <h1>Каталог товаров</h1>
-            <p>
-                На этой странице представлен учебный каталог товаров.
-                Здесь можно просмотреть карточки и перейти к подробному
-                описанию каждого товара.
-            </p>
+            <p>Соберите несколько товаров в корзине или нажмите «Заказать» для быстрой заявки.</p>
         </section>
 
-        <section class="catalog-layout">
-            <aside class="catalog-filters">
-                <h2>Фильтры</h2>
+        <div class="catalog-layout">
+            <section class="catalog-controls catalog-filters" aria-label="Управление каталогом">
+                <div class="catalog-controls__group">
+                    <label for="catalog-search">Поиск товара</label>
+                    <input id="catalog-search" class="catalog-controls__input"
+                           type="search" placeholder="Название товара" autocomplete="off">
+                </div>
 
-                <form class="filters-form" action="#" method="get">
-                    <fieldset class="filters-form__fieldset">
-                        <legend class="filters-form__legend">Категория</legend>
+                <div class="catalog-controls__group">
+                    <label for="category-filter">Категория</label>
+                    <select id="category-filter" class="catalog-controls__select">
+                        <option value="all">Все категории</option>
+                        <option value="kitchen">Кухня</option>
+                        <option value="home">Дом</option>
+                        <option value="electronics">Электроника</option>
+                    </select>
+                </div>
 
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="all">
-                            Все товары
-                        </label>
-
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="popular">
-                            Популярные
-                        </label>
-
-                        <label class="filters-form__label">
-                            <input type="checkbox" name="category" value="new">
-                            Новинки
-                        </label>
-                    </fieldset>
-
-                    <fieldset class="filters-form__fieldset">
-                        <legend class="filters-form__legend">Цена</legend>
-
-                        <label class="filters-form__label" for="price-from">От</label>
-                        <input class="filters-form__input"
-                               id="price-from" name="price-from"
-                               type="number" min="0" placeholder="0">
-
-                        <label class="filters-form__label" for="price-to">До</label>
-                        <input class="filters-form__input"
-                               id="price-to" name="price-to"
-                               type="number" min="0" placeholder="5000">
-                    </fieldset>
-
-                    <button class="button" type="submit">Применить</button>
-                </form>
-            </aside>
+                <div class="catalog-controls__group">
+                    <label for="sort-select">Сортировка</label>
+                    <select id="sort-select" class="catalog-controls__select">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевле</option>
+                        <option value="price-desc">Сначала дороже</option>
+                        <option value="title-asc">По названию А–Я</option>
+                    </select>
+                </div>
+            </section>
 
             <section class="catalog-products">
                 <h2>Список товаров</h2>
-
-                <div class="products-grid">
-                    <article class="product-card">
-                        <img class="product-card__image"
-                             src="images/product-1-640.jpg"
-                             srcset="images/product-1-480.jpg 480w,
-                                     images/product-1-640.jpg 640w,
-                                     images/product-1-960.jpg 960w"
-                             sizes="(max-width: 639px) 100vw,
-                                    (max-width: 1023px) 50vw, 33vw"
-                             alt="Серебристый ноутбук"
-                             width="640" height="480" loading="lazy">
-
-                        <h3 class="product-card__title">Ноутбук</h3>
-                        <p class="product-card__description">
-                            Компактный ноутбук для учёбы и работы.
-                        </p>
-                        <p class="product-card__price">Цена: 1000 руб.</p>
-                        <a class="button product-card__button"
-                           href="product.html#product-1">Поподробнее</a>
-                    </article>
-
-                    <article class="product-card">
-                        <img class="product-card__image"
-                             src="images/product-2-640.jpg"
-                             srcset="images/product-2-480.jpg 480w,
-                                     images/product-2-640.jpg 640w,
-                                     images/product-2-960.jpg 960w"
-                             sizes="(max-width: 639px) 100vw,
-                                    (max-width: 1023px) 50vw, 33vw"
-                             alt="Чёрные полноразмерные наушники"
-                             width="640" height="480" loading="lazy">
-
-                        <h3 class="product-card__title">Наушники</h3>
-                        <p class="product-card__description">
-                            Наушники для музыки и общения.
-                        </p>
-                        <p class="product-card__price">Цена: 1500 руб.</p>
-                        <a class="button product-card__button"
-                           href="product.html#product-2">Поподробнее</a>
-                    </article>
-
-                    <article class="product-card">
-                        <img class="product-card__image"
-                             src="images/product-3-640.jpg"
-                             srcset="images/product-3-480.jpg 480w,
-                                     images/product-3-640.jpg 640w,
-                                     images/product-3-960.jpg 960w"
-                             sizes="(max-width: 639px) 100vw,
-                                    (max-width: 1023px) 50vw, 33vw"
-                             alt="Две компьютерные мыши"
-                             width="640" height="480" loading="lazy">
-
-                        <h3 class="product-card__title">Компьютерная мышь</h3>
-                        <p class="product-card__description">
-                            Мышь для работы с компьютером.
-                        </p>
-                        <p class="product-card__price">Цена: 2000 руб.</p>
-                        <a class="button product-card__button"
-                           href="product.html#product-3">Поподробнее</a>
-                    </article>
-                </div>
+                <p class="catalog-count" aria-live="polite"></p>
+                <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+                <div class="products-grid" data-products-container></div>
             </section>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">

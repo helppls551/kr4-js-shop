@@ -9,7 +9,10 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/validation.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">
@@ -32,6 +35,9 @@
                         <a class="site-nav__link" href="product.html">Товары</a>
                     </li>
                     <li class="site-nav__item">
+                        <a class="site-nav__link cart-link" href="cart.html">Корзина <span data-cart-count>0</span></a>
+                    </li>
+                    <li class="site-nav__item">
                         <a class="site-nav__link site-nav__link--active"
                            href="order.html" aria-current="page">Заявка</a>
                     </li>
@@ -48,6 +54,7 @@
             </nav>
         </div>
     </header>
+    <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
 
     <main id="main" tabindex="-1">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -61,9 +68,17 @@
             <h1 id="order-page-title">Оформление заявки</h1>
 
             <p>
-                Заполните форму, чтобы оставить учебную заявку на товар.
-                Отправка данных на сервер не выполняется.
+                Это учебная заявка. Данные не отправляются на сервер.
             </p>
+
+            <section id="checkout-summary" hidden>
+                <h2>Состав заказа</h2>
+                <ul></ul>
+                <p id="checkout-promo"></p>
+                <strong id="checkout-total" aria-live="polite"></strong>
+                <a href="cart.html">Изменить корзину</a>
+            </section>
+            <p id="checkout-empty" hidden>Корзина пуста. <a href="catalog.html">Выберите товары в каталоге</a>.</p>
 
             <form class="order-form order-page__form"
                   id="page-order-form" action="#" method="post" novalidate>
@@ -111,11 +126,10 @@
                            id="page-order-phone" name="phone"
                            type="tel" inputmode="tel"
                            placeholder="+7 (900) 000-00-00"
-                           pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
                            aria-describedby="phone-hint" required>
 
                     <small id="phone-hint">
-                        Формат: +7 (900) 000-00-00
+                        11 цифр, например +7 (900) 000-00-00 или 89000000000
                     </small>
 
                     <p class="form-error" id="page-order-phone-error"
@@ -140,9 +154,6 @@
                     <select class="order-form__select"
                             id="page-order-product" name="product" required>
                         <option value="">Выберите товар</option>
-                        <option value="1">Товар 1 — 1000 руб.</option>
-                        <option value="2">Товар 2 — 1500 руб.</option>
-                        <option value="3">Товар 3 — 2000 руб.</option>
                     </select>
 
                     <p class="form-error" id="page-order-product-error"
@@ -193,6 +204,8 @@
                         Проверьте правильность заполнения поля.
                     </p>
                 </div>
+
+                <p class="form-message form-error" role="alert" hidden></p>
 
                 <div class="order-form__actions">
                     <button class="button button--primary" type="submit">
